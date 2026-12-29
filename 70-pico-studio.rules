@@ -4,3 +4,6 @@
 SUBSYSTEM=="tty", ATTRS{idVendor}=="2e8a", TAG+="uaccess"
 # USB の機器そのもの（picotool での書き込み。VS Code の Run Project (USB) も picotool を使う）
 SUBSYSTEM=="usb", ATTRS{idVendor}=="2e8a", TAG+="uaccess"
+# Grove Vision AI V2（ピコの教科書の付録H の AI カメラ。USB は CH343 のシリアル）を、SenseCraft AI（Chrome）から sudo なしで使う
+# ModemManager が AT コマンドで探りに来ないようにもする
+SUBSYSTEM=="tty", ATTRS{idVendor}=="1a86", ATTRS{idProduct}=="55d3", TAG+="uaccess", ENV{ID_MM_DEVICE_IGNORE}="1"
